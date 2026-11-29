@@ -1,26 +1,21 @@
-# Dash2Dock Animated
+# D2Dock
 
-A GNOME Shell 40+ Extension
+A GNOME Shell extension — **fork of [Dash2Dock Animated](https://github.com/icedman/dash2dock-lite) by [icedman](https://github.com/icedman)**, maintained by [Mukesh-RM](https://github.com/Mukesh-RM).
 
-[!["Buy Me A Coffee"](https://raw.githubusercontent.com/icedman/dash2dock-lite/main/docs/support-coffee.png)](https://www.buymeacoffee.com/icedman)
-[![Ko-fi](https://raw.githubusercontent.com/icedman/dash2dock-lite/main/docs/support-kofi.png)](https://ko-fi.com/icedman)
-
-![Contributors](https://img.shields.io/github/contributors/icedman/dash2dock-lite?color=dark-green) ![Forks](https://img.shields.io/github/forks/icedman/dash2dock-lite?style=social) ![Stargazers](https://img.shields.io/github/stars/icedman/dash2dock-lite?style=social) ![Issues](https://img.shields.io/github/issues/icedman/dash2dock-lite) ![License](https://img.shields.io/github/license/icedman/dash2dock-lite) ![GitHub Downloads](https://img.shields.io/github/downloads/icedman/dash2dock-lite/total)
+> **About this fork**
+> - Upstream `Dash2Dock Animated` (GPL-3.0) stops at GNOME Shell 50 (`v50.1`). This fork carries the upstream `g51` work forward and adds the GNOME 51 fixes needed on **Fedora 45 / GNOME Shell 51.2**.
+> - Same license: **GPL-3.0** (`LICENSE` unchanged). Original code © icedman; fork changes © Mukesh-RM.
+> - Keeps the original UUID `dash2dock-lite@icedman.github.com` so it is a drop-in replacement for existing installs (your settings survive).
+> - Full upstream git history, branches and tags (`v50.0`, `v50.1`, `g45`, `g44`) are preserved in this repository.
+> - The GNOME 51 fixes in `v51.0` were prepared with AI assistance (Hermes/Casey) and verified statically with the repo's own checks (`node --check`, ESLint, `tools/check-settings.py`); runtime testing is done on Fedora 45 / GNOME Shell 51.2.
 
 ![Screen Shot](https://raw.githubusercontent.com/icedman/dash2dock-lite/main/screenshots/Screenshot%20from%202024-03-19%2015-31-27.png)
 
-### Announcement/Warning
-
-Maintenance and GNOME version compatibility updates are now primarily assisted by AI.
-
-Due to GNOME Extensions reviewer policies regarding AI tooling, updates may no longer be available at extensions.gnome.org and will be published primarily through this repository. Releases will include simple installation instructions.
-
-If you prefer strictly human-maintained code, feel free to skip this extension. If you enjoy having updates keep pace with new GNOME releases and want to help fund the AI compute tokens keeping it alive, support via [Buy Me A Coffee](https://www.buymeacoffee.com/icedman) or [Ko-fi](https://ko-fi.com/icedman) is greatly appreciated.
-
 ### Notice
 
-* Supports GNOME 42, 43, 44, 45, 46, 47, 48, 49, 50
+* Supports GNOME 45, 46, 47, 48, 49, 50, **51**
 * Older versions are largely unsupported
+* Upstream project (issues/feature work on the original): https://github.com/icedman/dash2dock-lite
 
 ### Features
 
@@ -59,12 +54,12 @@ If you prefer strictly human-maintained code, feel free to skip this extension. 
 Run the one-line installer in your terminal. It automatically detects your GNOME Shell version, presents compatible releases, downloads, installs, and offers to enable the extension:
 
 ```bash
-bash <(curl -sSL https://raw.githubusercontent.com/icedman/dash2dock-lite/main/install.sh)
+bash <(curl -sSL https://raw.githubusercontent.com/Mukesh-RM/D2Dock/g51/install.sh)
 ```
 or
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/icedman/dash2dock-lite/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/Mukesh-RM/D2Dock/g51/install.sh | bash
 ```
 
 ---
@@ -73,26 +68,27 @@ curl -sSL https://raw.githubusercontent.com/icedman/dash2dock-lite/main/install.
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/icedman/dash2dock-lite.git
+   git clone https://github.com/Mukesh-RM/D2Dock.git
    ```
 2. Build and install using the `Makefile`:
    ```bash
-   cd dash2dock-lite
+   cd D2Dock
    make
    ```
 
-#### Using the AUR (Arch User Repository)
+#### From the release zip (works on any distro)
 
-*This requires an Arch-based distribution to work:*
+Download the zip from [Releases](https://github.com/Mukesh-RM/D2Dock/releases) and install it:
+
 ```bash
-git clone https://aur.archlinux.org/gnome-shell-extension-dash2dock-lite.git
-cd gnome-shell-extension-dash2dock-lite
-makepkg -si
+gnome-extensions install --force dash2dock-lite-v51.0.zip
+# then log out and back in on Wayland
+gnome-extensions enable dash2dock-lite@icedman.github.com
 ```
 
-#### From GNOME Extensions Repository
+#### Upstream GNOME Extensions listing (GNOME 42–50 only)
 
-Visit [https://extensions.gnome.org/extension/4994/dash2dock-lite/](https://extensions.gnome.org/extension/4994/dash2dock-lite/)
+This fork is not published on extensions.gnome.org. The upstream listing is [Dash2Dock Animated](https://extensions.gnome.org/extension/4994/dash2dock-lite/).
 
 ## Theme Support
 

@@ -7,12 +7,12 @@
 
 set -euo pipefail
 
-REPO="icedman/dash2dock-lite"
+REPO="Mukesh-RM/D2Dock"
 UUID="dash2dock-lite@icedman.github.com"
 INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/${UUID}"
 
 echo "========================================="
-echo "   Dash2Dock Animated Installer"
+echo "   D2Dock Installer (fork of Dash2Dock Animated by icedman)"
 echo "========================================="
 
 # 1. Dependency checks
@@ -43,7 +43,7 @@ else
   if [ -n "$DESKTOP" ]; then
     echo "    Current desktop session reported: ${DESKTOP}"
   fi
-  echo "    Dash2Dock Animated requires GNOME Shell (42-50+). Installation can proceed,"
+  echo "    D2Dock requires GNOME Shell (45-51). Installation can proceed,"
   echo "    but the extension will only function inside a GNOME desktop session."
 fi
 echo ""
@@ -100,7 +100,11 @@ for r in releases:
         compat_info = ""
         is_rec = False
         tag_l = tag.lower()
-        if tag_l.startswith('v50') or tag_l == 'g50':
+        if tag_l.startswith('v51') or tag_l == 'g51':
+            compat_info = "[GNOME 45 - 51]"
+            if gnome_major is not None and 45 <= gnome_major <= 51:
+                is_rec = True
+        elif tag_l.startswith('v50') or tag_l == 'g50':
             compat_info = "[GNOME 45 - 50]"
             if gnome_major is not None and 45 <= gnome_major <= 50:
                 is_rec = True
@@ -198,7 +202,9 @@ CHOSEN_FILE="${FILENAMES[$CHOICE]}"
 IS_FORCE_INSTALL=0
 if [ -n "$GNOME_MAJOR" ]; then
   CHOSEN_MAX=50
-  if [[ "${CHOSEN_TAG,,}" =~ ^g44 ]]; then
+  if [[ "${CHOSEN_TAG,,}" =~ ^(v51|g51) ]]; then
+    CHOSEN_MAX=51
+  elif [[ "${CHOSEN_TAG,,}" =~ ^g44 ]]; then
     CHOSEN_MAX=44
   elif [[ "${CHOSEN_TAG,,}" =~ ^g45 ]]; then
     CHOSEN_MAX=46
@@ -276,7 +282,7 @@ echo "========================================="
 # Ask to enable the extension
 if command -v gnome-extensions >/dev/null 2>&1; then
   echo ""
-  printf "Would you like to enable Dash2Dock Animated now? [Y/n]: "
+  printf "Would you like to enable D2Dock now? [Y/n]: "
   read -r enable_confirm < "$INPUT_SRC" || enable_confirm="y"
   if [[ ! "${enable_confirm,,}" =~ ^n ]]; then
     echo "Enabling extension $UUID..."
@@ -300,9 +306,8 @@ echo "     * On X11: Press Alt+F2, type 'r', and press Enter."
 echo "     * On Wayland: Log out and log back in."
 echo ""
 echo "-----------------------------------------"
-echo "Support Dash2Dock Animated:"
-echo "  If you enjoy this extension, consider supporting development:"
-echo "  - Buy Me A Coffee: https://www.buymeacoffee.com/icedman"
-echo "  - Ko-fi:           https://ko-fi.com/icedman"
+echo "D2Dock is a GPL-3.0 fork of Dash2Dock Animated by icedman:"
+echo "  - Original project: https://github.com/icedman/dash2dock-lite"
+echo "  - This fork:        https://github.com/Mukesh-RM/D2Dock"
 echo "-----------------------------------------"
 echo ""
