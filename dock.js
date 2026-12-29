@@ -1724,11 +1724,7 @@ export let Dock = GObject.registerClass(
       if (focusedWindow) {
         this.extension._hiTimer.runOnce(() => {
           if (shift) {
-            if (
-              (focusedWindow.is_maximized && focusedWindow.is_maximized()) ||
-              (focusedWindow.get_maximized &&
-                focusedWindow.get_maximized() == 3)
-            ) {
+            if (focusedWindow.is_maximized && focusedWindow.is_maximized()) {
               Compat.unmaximizeWindow(focusedWindow);
             } else {
               Compat.maximizeWindow(focusedWindow);
