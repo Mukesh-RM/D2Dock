@@ -28,6 +28,7 @@ Record of official releases for Dash2Dock Animated, aligned by GNOME Shell major
 * Fixes hover magnification / pointer reactivity regression on GNOME 51 (#397): removed the `reactive = false` line in `setupDashProxy`.
 * Guarded off-stage animations (`_beginAnimation` no longer measures the dash before `addToChrome()`), avoiding `St-CRITICAL get_theme_node` spam.
 * Blur my Shell 76 dock support: `_slider` is now a real `St.Bin` actor.
+* GNOME 49+ compatibility: replaced removed `Meta.Window.get_maximized()` with `is_maximized()` (fixes EGO review error EGO-C49-004).
 * `metadata.json`: name `D2Dock`, url `https://github.com/Mukesh-RM/D2Dock`, version `5100`, donations removed, `original-authors` kept (`icedman`), uuid unchanged (`dash2dock-lite@icedman.github.com`).
 * README/installer updated for this fork (attribution to icedman, GPL-3.0 preserved).
 * Prepared with AI assistance (Hermes/Casey); disclosed here for transparency.
