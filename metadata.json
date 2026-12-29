@@ -1,11 +1,7 @@
 {
-  "description": "The Animated & Effectful Dock",
   "name": "D2Dock",
-  "original-authors": ["icedman"],
+  "description": "The Animated & Effectful Dock.\n\nA fork of Dash2Dock Animated by icedman (https://github.com/icedman/dash2dock-lite), GPL-3.0, with GNOME Shell 51 support and fixes. Original code copyright icedman; fork changes by Mukesh-RM.",
+  "uuid": "d2dock@mukesh-rm.github.io",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
-  "url": "https://github.com/Mukesh-RM/D2Dock",
-  "uuid": "dash2dock-lite@icedman.github.com",
-  "schema-id": "org.gnome.shell.extensions.dash2dock-lite",
-  "gettext-domain": "dash2dock-lite",
-  "version": 5100
+  "url": "https://github.com/Mukesh-RM/D2Dock"
 }

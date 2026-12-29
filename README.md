@@ -5,7 +5,8 @@ A GNOME Shell extension — **fork of [Dash2Dock Animated](https://github.com/ic
 > **About this fork**
 > - Upstream `Dash2Dock Animated` (GPL-3.0) stops at GNOME Shell 50 (`v50.1`). This fork carries the upstream `g51` work forward and adds the GNOME 51 fixes needed on **Fedora 45 / GNOME Shell 51.2**.
 > - Same license: **GPL-3.0** (`LICENSE` unchanged). Original code © icedman; fork changes © Mukesh-RM.
-> - Keeps the original UUID `dash2dock-lite@icedman.github.com` so it is a drop-in replacement for existing installs (your settings survive).
+> - The `main`/`g51` branches keep the original UUID `dash2dock-lite@icedman.github.com` so it is a drop-in replacement for existing installs (your settings survive).
+> - The `ego` branch builds the same code under its own UUID `d2dock@mukesh-rm.github.io` for submission to extensions.gnome.org (forks must have a unique name + UUID there).
 > - Full upstream git history, branches and tags (`v50.0`, `v50.1`, `g45`, `g44`) are preserved in this repository.
 > - The GNOME 51 fixes in `v51.0` were prepared with AI assistance (Hermes/Casey) and verified statically with the repo's own checks (`node --check`, ESLint, `tools/check-settings.py`); runtime testing is done on Fedora 45 / GNOME Shell 51.2.
 
